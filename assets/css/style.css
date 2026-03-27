@@ -125,13 +125,13 @@ strong, b { font-weight: 400; }
 }
 
 .sidebar-title {
-  font-size: 20px; font-weight: 400;
+  font-size: 18px; font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--ink); text-decoration: none; display: block;
 }
 
 .sidebar-subtitle {
-  font-size: 11px; letter-spacing: 0.12em;
+  font-size: 10px; letter-spacing: 0.12em;
   color: var(--ink); display: block; line-height: 1.6;
 }
 
@@ -140,7 +140,7 @@ strong, b { font-weight: 400; }
 }
 
 .sidebar-toc-heading {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.15em;
   margin-bottom: 0.4rem;
@@ -149,11 +149,11 @@ strong, b { font-weight: 400; }
 .sidebar-toc-entry {
   display: flex;
   align-items: baseline;
-  font-size: 13px;
+  font-size: 11.5px;
   letter-spacing: 0.05em;
   color: var(--ink);
   text-decoration: none;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .sidebar-toc-entry.active { font-weight: 400; }
@@ -163,7 +163,7 @@ strong, b { font-weight: 400; }
   white-space: nowrap;
   margin: 0 4px;
   flex: 1;
-  font-size: 13px;
+  font-size: 11.5px;
   letter-spacing: 0.05em;
 }
 
@@ -174,7 +174,7 @@ strong, b { font-weight: 400; }
 .sidebar-footer {
   margin-top: 1.5rem; padding-top: 0.5rem;
   border-top: 0.5px solid var(--border);
-  font-size: 11px; letter-spacing: 0.1em; color: var(--ink);
+  font-size: 10px; letter-spacing: 0.1em; color: var(--ink);
 }
 
 .sidebar-footer span { display: block; }
