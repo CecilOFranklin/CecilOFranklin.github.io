@@ -17,22 +17,6 @@
   </script>
   <button class="theme-toggle" onclick="(function(){var h=document.documentElement,c=h.getAttribute('data-theme')==='light'?'dark':'light';if(c==='dark')h.removeAttribute('data-theme');else h.setAttribute('data-theme',c);localStorage.setItem('theme',c==='dark'?'':'light');})()">LIGHT/DARK</button>
 
-  <!-- SVG filters for subtle photocopy roughening -->
-  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
-    <defs>
-      <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
-        <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="3" seed="5" result="turb"/>
-        <feDisplacementMap in="SourceGraphic" in2="turb" scale="1" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
-        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" seed="8" result="fineNoise"/>
-        <feDisplacementMap in="displaced" in2="fineNoise" scale="0.5" xChannelSelector="R" yChannelSelector="G" result="roughened"/>
-        <feMorphology operator="dilate" radius="0.11" in="roughened" result="spread"/>
-        <feGaussianBlur in="spread" stdDeviation="0.1"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <div class="drawing-bg" aria-hidden="true">{% include drawing-bg.svg %}</div>
-  <div class="speckle-overlay" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <div class="page-layout">
@@ -50,7 +34,6 @@
           <a href="{{ '/projects/' | relative_url }}" class="sidebar-toc-entry{% if page.url contains '/projects' %} active{% endif %}"><span>PROJECTS</span><span class="toc-fill">. . . . . . . . . . . . .</span><span class="toc-num">4</span></a>
         </nav>
         <div class="sidebar-footer">
-          <span>DIST: UNLIMITED</span>
           <span>&copy; {{ 'now' | date: "%Y" }}</span>
         </div>
       </div>
@@ -58,42 +41,12 @@
 
     <main class="main-content">
       <div class="drawing-sheet">
-        <div class="zone-bar-top">
-          <div class="zone-cell">A</div>
-          <div class="zone-cell">B</div>
-          <div class="zone-cell">C</div>
-          <div class="zone-cell">D</div>
-          <div class="zone-cell">E</div>
-          <div class="zone-cell">F</div>
-        </div>
         <div class="sheet-body">
-          <div class="zone-bar-left">
-            <div class="zone-cell-v">1</div>
-            <div class="zone-cell-v">2</div>
-            <div class="zone-cell-v">3</div>
-            <div class="zone-cell-v">4</div>
-            <div class="zone-cell-v">5</div>
-          </div>
           <div class="sheet-content">
             <div class="page-inner">
               {{ content }}
             </div>
           </div>
-          <div class="zone-bar-right">
-            <div class="zone-cell-v">1</div>
-            <div class="zone-cell-v">2</div>
-            <div class="zone-cell-v">3</div>
-            <div class="zone-cell-v">4</div>
-            <div class="zone-cell-v">5</div>
-          </div>
-        </div>
-        <div class="zone-bar-bottom">
-          <div class="zone-cell">A</div>
-          <div class="zone-cell">B</div>
-          <div class="zone-cell">C</div>
-          <div class="zone-cell">D</div>
-          <div class="zone-cell">E</div>
-          <div class="zone-cell">F</div>
         </div>
       </div>
     </main>

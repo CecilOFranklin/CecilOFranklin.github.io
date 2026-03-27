@@ -18,27 +18,3 @@ title: Home
     <img src="{{ '/assets/images/lunar-module-transparent.png' | relative_url }}" alt="NASA Lunar Module technical diagram" class="cover-diagram">
   </div>
 </div>
-
-{% if site.posts.size > 0 %}
-<div class="recent-docs">
-  <div class="recent-heading">RECENT DOCUMENTS</div>
-  <table class="doc-index-table">
-    <thead>
-      <tr>
-        <th>Serial</th>
-        <th>Title</th>
-        <th>Type</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for post in site.posts limit:5 %}
-      <tr>
-        <td>[{{ post.date | date: "%m" }}-{{ post.date | date: "%Y" }}-{{ post.doc_seq | default: "001" }}]</td>
-        <td><a href="{{ post.url | relative_url }}">{{ post.title }}</a></td>
-        <td>{{ post.doc_type | default: "TM" }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% endif %}
