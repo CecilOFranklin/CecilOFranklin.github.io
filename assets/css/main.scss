@@ -2,9 +2,9 @@
 # Front matter fence tells Jekyll to process this file with SCSS.
 ---
 
-@use "tokens";
-@use "typography";
-@use "layout";
-@use "index";
-@use "prose";
-@use "syntax";
+@import "tokens";
+@import "typography";
+@import "layout";
+@import "index";
+@import "prose";
+@import "syntax";

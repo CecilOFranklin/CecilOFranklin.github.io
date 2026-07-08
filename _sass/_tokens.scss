@@ -30,10 +30,10 @@
   --fs-body:    1.15rem;
   --fs-small:   0.85rem;    /* mono metadata */
   --fs-micro:   0.72rem;    /* kind labels, eyebrows */
-  --fs-h1:      clamp(2rem, 1.6rem + 1.6vw, 2.6rem);
+  --fs-h1:      clamp(2rem, calc(1.6rem + 1.6vw), 2.6rem);
   --fs-h2:      1.6rem;
   --fs-h3:      1.3rem;
-  --fs-year:    clamp(2.2rem, 1.8rem + 2vw, 3.2rem);  /* hanging year numerals */
+  --fs-year:    clamp(2.2rem, calc(1.8rem + 2vw), 3.2rem);  /* hanging year numerals */
 
   --lh-prose:   1.7;        /* loose — reading */
   --lh-index:   1.35;       /* tight — the dense list */

@@ -30,7 +30,7 @@
 }
 .post-header__title {
   margin: 0;
-  font-size: clamp(2rem, 1.6rem + 1.8vw, 2.6rem);
+  font-size: clamp(2rem, calc(1.6rem + 1.8vw), 2.6rem);
   font-weight: 560;
   line-height: 1.15;
 }
