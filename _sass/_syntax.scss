@@ -1,0 +1,48 @@
+/* ============================================================
+   SYNTAX — custom Rouge theme mapped to the warm palette.
+   No stock blue. Comments recede, keywords take the amber
+   accent, strings sage, numbers terracotta. Everything stays
+   inside the low-contrast lamplit scheme.
+   ============================================================ */
+
+.highlight, .highlighter-rouge .highlight {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.highlight {
+  .c, .cm, .c1, .cs, .cd { color: var(--ink-faint); font-style: italic; } /* comments */
+  .cp { color: var(--ink-faint); }                                        /* preprocessor */
+
+  .k, .kc, .kd, .kn, .kp, .kr, .kt { color: var(--accent); }              /* keywords */
+  .o, .ow { color: var(--accent-dim); }                                   /* operators */
+
+  .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .dl {
+    color: var(--syn-string);                                             /* strings */
+  }
+
+  .m, .mf, .mh, .mi, .mo, .mb, .il { color: var(--syn-number); }          /* numbers */
+
+  .n, .na, .nb, .bp, .nc, .no, .nd, .ni, .ne, .nl, .nn, .nx, .py, .nv, .vc, .vg, .vi {
+    color: var(--ink);                                                    /* names */
+  }
+  .nf, .fm { color: var(--ink); }                                         /* functions */
+  .nt { color: var(--accent); }                                           /* html/xml tags */
+
+  .p, .pi { color: var(--ink-muted); }                                    /* punctuation */
+
+  .err { color: #d98c7a; }
+  .gd { color: #d98c7a; }                                                 /* diff deleted */
+  .gi { color: var(--syn-string); }                                       /* diff inserted */
+  .gh, .gu { color: var(--ink-muted); font-weight: 600; }
+  .gp { color: var(--ink-faint); }                                        /* prompt */
+  .w  { color: transparent; }                                            /* whitespace */
+
+  /* line-number gutter, if enabled */
+  .lineno, .gl {
+    color: var(--ink-faint);
+    -webkit-user-select: none;
+    user-select: none;
+    padding-right: var(--space-4);
+  }
+}

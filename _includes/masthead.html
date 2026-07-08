@@ -1,0 +1,14 @@
+<header class="masthead">
+  <a href="{{ '/' | relative_url }}" class="masthead__wordmark">{{ site.title }}</a>
+  <span class="masthead__tagline">{{ site.tagline }}</span>
+  <span class="masthead__byline">a field notebook by {{ site.author }}</span>
+
+  <nav class="nav" aria-label="Primary">
+    {%- assign u = page.url -%}
+    <a href="{{ '/' | relative_url }}"{% if u == '/' %} aria-current="page"{% endif %}>Home</a>
+    <a href="{{ '/blog/' | relative_url }}"{% if u contains '/blog' or u contains '/writing' %} aria-current="page"{% endif %}>Blog</a>
+    <a href="{{ '/projects/' | relative_url }}"{% if u contains '/projects' %} aria-current="page"{% endif %}>Projects</a>
+    <a href="{{ '/reading/' | relative_url }}"{% if u contains '/reading' %} aria-current="page"{% endif %}>Reading</a>
+    <a href="{{ '/about/' | relative_url }}"{% if u contains '/about' %} aria-current="page"{% endif %}>About</a>
+  </nav>
+</header>

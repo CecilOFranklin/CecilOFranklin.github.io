@@ -1,0 +1,29 @@
+---
+layout: default
+title: Reading
+permalink: /reading/
+---
+<div class="page-head">
+  <h1>Reading</h1>
+  <p class="page-head__count">Books, papers, and links worth keeping — with a line on why.</p>
+</div>
+
+{%- assign items = site.reading | sort: "date_read" | reverse -%}
+{%- assign byYear = items | group_by_exp: "it", "it.date_read | date: '%Y'" -%}
+{%- assign flat = false -%}
+{%- if items.size < 8 or byYear.size <= 1 -%}{%- assign flat = true -%}{%- endif -%}
+
+<div class="index {% if flat %}index--flat{% endif %}">
+  {%- if items.size == 0 -%}
+    <p class="index-empty">No reading logged yet.</p>
+  {%- else -%}
+    {%- for year in byYear -%}
+    <section class="year-group" data-year="{{ year.name }}">
+      <span class="year-group__label">{{ year.name }}</span>
+      {%- for entry in year.items -%}
+        {%- include entry-row.html entry=entry type="reading" show_year=false -%}
+      {%- endfor -%}
+    </section>
+    {%- endfor -%}
+  {%- endif -%}
+</div>

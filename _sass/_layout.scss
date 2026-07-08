@@ -1,0 +1,156 @@
+/* ============================================================
+   LAYOUT — the global shell: one centered column framed by
+   large outer gutters. Calm lives OUTSIDE the column.
+   ============================================================ */
+
+.page {
+  max-width: var(--measure-index);
+  margin-inline: auto;
+  padding: var(--top-margin) var(--gutter) var(--space-20);
+}
+
+/* Prose pages (post, about) use the narrower reading measure */
+.page--prose { max-width: var(--measure-prose); }
+
+/* Skip link for keyboard/screen-reader users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.skip-link:focus {
+  left: var(--gutter);
+  top: var(--space-2);
+  z-index: 50;
+  background: var(--surface);
+  color: var(--ink);
+  padding: var(--space-2) var(--space-3);
+}
+
+/* --- Masthead --- */
+.masthead {
+  margin-bottom: var(--space-12);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead__wordmark {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.masthead__wordmark:hover { color: var(--accent); }
+
+.masthead__tagline {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-muted);
+}
+
+.masthead__byline {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+/* --- Nav --- */
+.nav {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+.nav a {
+  color: var(--ink-muted);
+  transition: color var(--transition);
+}
+.nav a:hover { color: var(--accent); }
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.3em;
+}
+
+/* --- Footer --- */
+.site-footer {
+  margin-top: var(--space-20);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-muted);
+}
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.site-footer__links a { color: var(--ink-muted); }
+.site-footer__links a:hover { color: var(--accent); }
+.site-footer__colophon {
+  margin-top: var(--space-3);
+  color: var(--ink-faint);
+}
+
+/* --- Page head (section title + count line) --- */
+.page-head { margin-bottom: var(--space-8); }
+.page-head h1 { margin: 0 0 var(--space-2); }
+.page-head__count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-muted);
+}
+
+/* --- Intro blurb (home) --- */
+.intro {
+  max-width: var(--measure-prose);
+  margin-bottom: var(--space-12);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+.intro p { margin: 0 0 var(--space-4); }
+.intro p:last-child { margin-bottom: 0; }
+
+/* --- Eyebrow (quiet mono section label) --- */
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* --- "More" trailing links --- */
+.more-link {
+  display: inline-flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  margin-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+}
+.more-link a { color: var(--ink-muted); }
+.more-link a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  :root { --top-margin: 5vh; }
+}

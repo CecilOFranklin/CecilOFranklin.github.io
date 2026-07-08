@@ -1,0 +1,48 @@
+---
+layout: default
+title: Writing
+permalink: /blog/
+---
+{%- assign total = site.posts.size -%}
+{%- assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+{%- comment -%} Sparse state: few posts or a single year → one flat list, no year markers {%- endcomment -%}
+{%- assign flat = false -%}
+{%- if total < 8 or postsByYear.size <= 1 -%}{%- assign flat = true -%}{%- endif -%}
+
+<div class="page-head">
+  <h1>Writing</h1>
+  <p class="page-head__count">
+    {{ total }} {% if total == 1 %}entry{% else %}entries{% endif %}
+    {%- if site.tags.size > 0 %} · essays, notes, and links{% endif -%}
+  </p>
+</div>
+
+{%- if site.tags.size > 0 %}
+<div class="tagbar" id="tagbar" aria-label="Filter by tag">
+  <button class="tagbar__tag" data-tag="*" aria-pressed="true">All <span class="tagbar__count">{{ total }}</span></button>
+  {%- assign sorted_tags = site.tags | sort -%}
+  {%- for tag in sorted_tags -%}
+    <button class="tagbar__tag" data-tag="{{ tag[0] | downcase }}" aria-pressed="false">{{ tag[0] }} <span class="tagbar__count">{{ tag[1].size }}</span></button>
+  {%- endfor -%}
+  <button class="tagbar__clear" data-tag="*" hidden>× clear</button>
+</div>
+{%- endif %}
+
+<div class="index {% if flat %}index--flat{% endif %}" id="ledger">
+  {%- if total == 0 -%}
+    <p class="index-empty">No entries yet.</p>
+  {%- else -%}
+    {%- for year in postsByYear -%}
+    <section class="year-group" data-year="{{ year.name }}">
+      <span class="year-group__label">{{ year.name }}</span>
+      {%- for post in year.items -%}
+        {%- include entry-row.html entry=post type="post" show_year=false -%}
+      {%- endfor -%}
+    </section>
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+
+<p class="index-empty" id="no-matches" hidden>No entries with that tag.</p>
+
+<script src="{{ '/assets/js/filter.js' | relative_url }}" defer></script>

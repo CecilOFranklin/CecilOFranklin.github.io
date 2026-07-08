@@ -2,19 +2,36 @@
 layout: default
 title: Home
 ---
-<div class="cover">
-  <div class="cover-hero">
-    <div class="cover-hero-text">
-      <table class="cover-title-block">
-        <tr>
-          <td class="ctb-title">Workshopping</td>
-        </tr>
-        <tr>
-          <td class="ctb-author">Archive made by Cecil O. Franklin</td>
-        </tr>
-      </table>
-      <p class="cover-blurb">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    </div>
-    <img src="{{ '/assets/images/lunar-module-transparent.png' | relative_url }}" alt="NASA Lunar Module technical diagram" class="cover-diagram">
+<section class="intro">
+  <p>This is <strong>Surveyor</strong> — a field notebook kept by {{ site.author }}. I write things
+  down so a later version of me can find the way back: essays and notes on science and engineering,
+  software, and whatever idea I happen to be circling.</p>
+  <p>It is mostly a record for future-me. If you have wandered in from elsewhere, you are welcome to
+  read over my shoulder.</p>
+</section>
+
+<section class="recent">
+  <span class="eyebrow">Recent</span>
+  <div class="index index--flat">
+    {%- if site.posts.size == 0 and site.projects.size == 0 and site.reading.size == 0 -%}
+      <p class="index-empty">Nothing logged yet. The first entries are on their way.</p>
+    {%- else -%}
+      {%- comment -%} Interleave collections by date, newest first, capped at 15 {%- endcomment -%}
+      {%- assign all = site.posts | concat: site.projects | concat: site.reading | sort: "date" | reverse -%}
+      {%- assign shown = 0 -%}
+      {%- for e in all -%}
+        {%- if shown >= 15 -%}{%- break -%}{%- endif -%}
+        {%- assign t = "post" -%}
+        {%- if e.collection == "projects" -%}{%- assign t = "project" -%}{%- endif -%}
+        {%- if e.collection == "reading" -%}{%- assign t = "reading" -%}{%- endif -%}
+        {%- include entry-row.html entry=e type=t show_year=true plain_date=true -%}
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endfor -%}
+    {%- endif -%}
   </div>
-</div>
+
+  <div class="more-link">
+    <a href="{{ '/blog/' | relative_url }}">All writing →</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </div>
+</section>

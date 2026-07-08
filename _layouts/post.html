@@ -1,0 +1,71 @@
+---
+layout: default
+prose: true
+---
+{%- comment -%} kind label + date source vary by collection {%- endcomment -%}
+{%- assign kindlabel = page.kind -%}
+{%- assign shown_date = page.date -%}
+{%- if page.collection == "projects" -%}
+  {%- assign kindlabel = page.status | default: "project" -%}
+  {%- assign shown_date = page.updated | default: page.date -%}
+{%- elsif page.collection == "reading" -%}
+  {%- assign kindlabel = page.kind | default: "reading" -%}
+  {%- assign shown_date = page.date_read | default: page.date -%}
+{%- endif -%}
+
+<a class="post-back" href="{% if page.collection == 'projects' %}{{ '/projects/' | relative_url }}{% elsif page.collection == 'reading' %}{{ '/reading/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}">← Index</a>
+
+<article>
+  <header class="post-header">
+    <span class="post-header__kind">{{ kindlabel }}</span>
+    <h1 class="post-header__title">{{ page.title }}</h1>
+    {%- if page.deck %}<p class="post-header__deck">{{ page.deck }}</p>{% endif %}
+
+    <div class="post-header__meta">
+      {%- if page.collection == "reading" and page.author %}{{ page.author }} &middot; {% endif -%}
+      {%- if shown_date %}<time datetime="{{ shown_date | date_to_xmlschema }}">{{ shown_date | date: "%B %e, %Y" }}</time>{% endif -%}
+      {%- unless page.collection == "reading" %} &middot; {{ page.content | number_of_words | divided_by: 200.0 | ceil }} min{% endunless -%}
+      {%- if page.tags and page.tags.size > 0 %} &middot;
+        {% for tag in page.tags %}<a href="{{ '/blog/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag }}</a>{% unless forloop.last %}&nbsp;{% endunless %}{% endfor %}
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} project / reading external links ('url' is a Jekyll built-in — use 'live') {%- endcomment -%}
+    {%- if page.repo or page.live or page.link %}
+    <div class="post-links">
+      {%- if page.repo %}<a href="{{ page.repo }}" rel="noopener">repo ↗</a>{% endif %}
+      {%- if page.live %}<a href="{{ page.live }}" rel="noopener">live ↗</a>{% endif %}
+      {%- if page.link %}<a href="{{ page.link }}" rel="noopener">source ↗</a>{% endif %}
+    </div>
+    {%- endif %}
+  </header>
+
+  <div class="prose{% if page.book_mode %} prose--book{% endif %}">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    {%- if page.tags and page.tags.size > 0 %}
+    <div class="post-tags">
+      Filed under
+      {% for tag in page.tags %}<a href="{{ '/blog/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+    </div>
+    {%- endif %}
+
+    {%- comment -%} prev/next only meaningful for the posts stream {%- endcomment -%}
+    {%- unless page.collection %}
+    <nav class="post-nav" aria-label="More writing">
+      {%- if page.previous %}
+      <a class="pn-prev" href="{{ page.previous.url | relative_url }}">
+        <span class="pn-label">← Previous</span>{{ page.previous.title }}
+      </a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="pn-next" href="{{ page.next.url | relative_url }}">
+        <span class="pn-label">Next →</span>{{ page.next.title }}
+      </a>
+      {%- endif %}
+    </nav>
+    {%- endunless %}
+  </footer>
+</article>

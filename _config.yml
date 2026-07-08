@@ -1,46 +1,64 @@
-title: Workshopping
-description: Archive made by Cecil O. Franklin
+# ============================================================
+#  Surveyor — a field notebook by Cecil O. Franklin
+# ============================================================
+
+title: "Surveyor"
+tagline: "Taking the measure of things"
+author: "Cecil O. Franklin"
+description: >-
+  A field notebook and archive by Cecil O. Franklin — essays, notes,
+  projects, and reading on science, engineering, software, and ideas.
 url: "https://ceciloFranklin.github.io"
 baseurl: ""
+lang: en
 
+# --- Contact / presence (footer + about) ---
+email: "cecil@example.com"       # TODO: replace with your real address
+github_username: "CecilOFranklin"
+
+# --- Build ---
 markdown: kramdown
-permalink: /memoranda/:slug/
+highlighter: rouge
+permalink: /writing/:slug/
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: null              # KaTeX renders math client-side; leave $$…$$ untouched
+
+sass:
+  style: compressed
+  sass_dir: _sass
 
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-sitemap
 
+# --- Collections ---
 collections:
-  experiences:
+  projects:
     output: true
-    permalink: /experience/:title/
+    permalink: /projects/:name/
+  reading:
+    output: true
+    permalink: /reading/:name/
 
-# Document numbering prefix
-doc_prefix: "CF"
-
-# Research programs
-programs:
-  SMM:
-    name: "Space-Made Materials"
-    question: "What materials can only be made in space and what do they enable?"
-  ISR:
-    name: "Industrial Stack Reconstruction"
-    question: "How do we rebuild the industrial stack on the Moon/Mars?"
-
+# --- Per-path defaults (keep individual files minimal) ---
 defaults:
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "memo"
-  - scope:
-      path: ""
-      type: "experiences"
-    values:
-      layout: "experience"
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post", kind: "note" }
+  - scope: { path: "", type: "projects" }
+    values: { layout: "post", kind: "project" }
+  - scope: { path: "", type: "reading" }
+    values: { layout: "post", kind: "reading" }
+
+# --- Feed (jekyll-feed) ---
+feed:
+  path: /feed.xml
 
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - vendor
+  - .firecrawl

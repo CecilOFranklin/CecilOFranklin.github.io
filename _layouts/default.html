@@ -1,55 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang | default: 'en' }}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@200;300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% seo %}
-  {% feed_meta %}
+  {% include head.html %}
 </head>
 <body>
-  <script>
-    (function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();
-  </script>
-  <button class="theme-toggle" onclick="(function(){var h=document.documentElement,c=h.getAttribute('data-theme')==='light'?'dark':'light';if(c==='dark')h.removeAttribute('data-theme');else h.setAttribute('data-theme',c);localStorage.setItem('theme',c==='dark'?'':'light');})()">LIGHT/DARK</button>
-
-  <div class="vignette" aria-hidden="true"></div>
-
-  <div class="page-layout">
-    <aside class="sidebar">
-      <div class="sidebar-inner">
-        <div class="sidebar-header">
-          <a href="{{ '/' | relative_url }}" class="sidebar-title">WORKSHOPPING</a>
-          <span class="sidebar-subtitle">CECIL O. FRANKLIN</span>
-        </div>
-        <nav class="sidebar-toc">
-          <div class="sidebar-toc-heading">CONTENTS</div>
-          <a href="{{ '/' | relative_url }}" class="sidebar-toc-entry{% if page.url == '/' %} active{% endif %}"><span>HOME</span><span class="toc-fill">. . . . . . . . . . . . .</span><span class="toc-num">1</span></a>
-          <a href="{{ '/about/' | relative_url }}" class="sidebar-toc-entry{% if page.url contains '/about' %} active{% endif %}"><span>ABOUT</span><span class="toc-fill">. . . . . . . . . . . . .</span><span class="toc-num">2</span></a>
-          <a href="{{ '/memoranda/' | relative_url }}" class="sidebar-toc-entry{% if page.url contains '/memoranda' %} active{% endif %}"><span>LOG</span><span class="toc-fill">. . . . . . . . . . . . .</span><span class="toc-num">3</span></a>
-          <a href="{{ '/projects/' | relative_url }}" class="sidebar-toc-entry{% if page.url contains '/projects' %} active{% endif %}"><span>PROJECTS</span><span class="toc-fill">. . . . . . . . . . . . .</span><span class="toc-num">4</span></a>
-        </nav>
-        <div class="sidebar-footer">
-          <span>&copy; {{ 'now' | date: "%Y" }}</span>
-        </div>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <div class="drawing-sheet">
-        <div class="sheet-body">
-          <div class="sheet-content">
-            <div class="page-inner">
-              {{ content }}
-            </div>
-          </div>
-        </div>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page{% if page.prose %} page--prose{% endif %}">
+    {% include masthead.html %}
+    <main id="main">
+      {{ content }}
     </main>
+    {% include footer.html %}
   </div>
 </body>
 </html>

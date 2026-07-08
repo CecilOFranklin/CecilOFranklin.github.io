@@ -1,0 +1,82 @@
+/* ============================================================
+   TYPOGRAPHY — base reset, families, figures, global rhythm.
+   Fonts are loaded via <link> in head.html (Google Fonts CDN):
+   Newsreader (opsz axis) + IBM Plex Mono.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: var(--fs-body);
+  font-weight: 430;
+  line-height: var(--lh-prose);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "onum" 1, "kern" 1;   /* oldstyle figures in prose */
+}
+
+/* Tabular, lining figures for aligned dates/numbers */
+.mono, .num-tabular, time, .idx-date, .idx-kind {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.mono, .idx-kind, .eyebrow, nav, .idx-date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  line-height: 1.2;
+  color: var(--ink);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+/* Links — calm at rest (amber-dim underline, no blue), amber on hover */
+a {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+}
+a:hover { color: var(--accent); }
+
+strong, b { font-weight: 620; }
+em, i { font-style: italic; }
+
+::selection { background: var(--accent-soft); }
+
+/* Visible amber focus ring for keyboard nav */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+img { max-width: 100%; height: auto; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: var(--space-8) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

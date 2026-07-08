@@ -1,0 +1,154 @@
+/* ============================================================
+   INDEX — the dot-leader rows and year grouping.
+   Modeled on a book's table of contents: dense, calm, no chrome.
+   Structure hairline appears ONLY at year-group boundaries.
+   ============================================================ */
+
+.index { }
+
+/* --- One entry row --- */
+.idx-row {
+  display: flex;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  line-height: var(--lh-index);
+  color: var(--ink-muted);
+  transition: color var(--transition);
+}
+
+/* kind label — mono, faint, fixed column so titles align */
+.idx-kind {
+  flex: 0 0 auto;
+  width: 4rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* title — the serif, the link target */
+.idx-title {
+  flex: 0 1 auto;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.idx-row:hover .idx-title { color: var(--accent); }
+.idx-title .out { color: var(--ink-faint); font-size: 0.8em; }
+
+/* the dot leader — fills the gap, sits near the baseline */
+.idx-leader {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  margin: 0 0.6rem;
+  border-bottom: 1px dotted var(--ink-faint);
+  transform: translateY(-0.28em);
+}
+
+/* date — mono, tabular, right */
+.idx-date {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* optional one-line dek (essays) / note line — muted, indented to the title column */
+.idx-dek {
+  margin: -0.15rem 0 0.35rem calc(4rem);
+  max-width: var(--measure-prose);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* rating dots / small marks */
+.idx-mark { color: var(--ink-faint); font-family: var(--font-mono); font-size: var(--fs-micro); }
+
+/* --- Year grouping --- */
+.year-group { position: relative; margin-bottom: var(--space-8); }
+.year-group + .year-group { margin-top: var(--space-6); }
+
+.year-group__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+/* Wide screens: hang a large year numeral in the left gutter */
+@media (min-width: 60rem) {
+  .year-group__label {
+    position: absolute;
+    left: -5rem;
+    top: -0.15rem;
+    width: 4rem;
+    text-align: right;
+    font-size: var(--fs-year);
+    border-bottom: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+  }
+}
+
+/* Sparse state: a single flat list, no year markers */
+.index--flat .year-group__label { display: none; }
+
+/* --- Empty state --- */
+.index-empty {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* --- Tag filter bar --- */
+.tagbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+}
+.tagbar__tag {
+  color: var(--ink-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0.1rem 0;
+  font: inherit;
+  letter-spacing: inherit;
+  transition: color var(--transition);
+}
+.tagbar__tag:hover { color: var(--accent); }
+.tagbar__tag[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -0.4em 0 var(--accent-soft);
+}
+.tagbar__count { color: var(--ink-faint); }
+.tagbar__clear { color: var(--ink-faint); }
+.tagbar__clear:hover { color: var(--accent); }
+
+/* Row hidden by the tag filter */
+.idx-row.is-hidden,
+.year-group.is-hidden { display: none; }
+
+/* --- Mobile: keep rhythm tight but expand hit area --- */
+@media (pointer: coarse) {
+  .idx-row { padding: 0.55rem 0; }   /* ≥44px hit area with line-height */
+}
+
+@media (max-width: 640px) {
+  .idx-kind { width: 3.2rem; font-size: 0.62rem; }
+  .idx-dek { margin-left: 3.2rem; }
+  .idx-leader { min-width: 0.75rem; margin: 0 0.4rem; }
+}

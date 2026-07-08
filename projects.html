@@ -1,0 +1,30 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<div class="page-head">
+  <h1>Projects</h1>
+  <p class="page-head__count">Things built, half-built, and set aside.</p>
+</div>
+
+<div class="index index--flat">
+  {%- if site.projects.size == 0 -%}
+    <p class="index-empty">No projects logged yet.</p>
+  {%- else -%}
+    {%- comment -%} active first, then by most-recent activity {%- endcomment -%}
+    {%- assign order = "active,paused,archived" | split: "," -%}
+    {%- for status in order -%}
+      {%- assign group = site.projects | where: "status", status | sort: "date" | reverse -%}
+      {%- for proj in group -%}
+        {%- include entry-row.html entry=proj type="project" show_year=true -%}
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- comment -%} any project without a recognised status {%- endcomment -%}
+    {%- for proj in site.projects -%}
+      {%- unless proj.status == "active" or proj.status == "paused" or proj.status == "archived" -%}
+        {%- include entry-row.html entry=proj type="project" show_year=true -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+</div>

@@ -1,0 +1,60 @@
+/* ============================================================
+   TOKENS — the whole design language as CSS custom properties.
+   "A Lamplit Index": warm near-black ground, warm serif ink,
+   one hairline rule, one amber accent used surgically.
+   ============================================================ */
+
+:root {
+  /* --- Color: warm near-black ground, warm ink --- */
+  --bg:          #12110F;   /* page ground — warm near-black */
+  --surface:     #1B1916;   /* code blocks, subtle raised areas */
+  --ink:         #E8E2D6;   /* primary text — warm off-white (~13:1 on --bg) */
+  --ink-muted:   #A79E8D;   /* metadata, dates, decks, nav-at-rest (~5.6:1, AA) */
+  --ink-faint:   #625B50;   /* dot-leaders, year numerals, colophon — LARGE/decorative only (~3:1) */
+  --rule:        rgba(232, 226, 214, 0.09);  /* the hairline — the only structural device */
+  --rule-strong: rgba(232, 226, 214, 0.16);  /* year-group / header dividers */
+
+  --accent:      #C99A4B;   /* amber/gilt — links on hover, current nav, active tag, focus ring (~7:1) */
+  --accent-dim:  #6E5C3A;   /* resting link underline — keeps prose calm, no blue */
+  --accent-soft: rgba(201, 154, 75, 0.15);   /* ::selection, hover wash, active-tag underline */
+
+  /* syntax-highlight accents (desaturated, warm) */
+  --syn-string:  #8FA07A;   /* muted sage */
+  --syn-number:  #C88A6A;   /* soft terracotta */
+
+  /* --- Type families --- */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* --- Type scale (fluid where it helps) --- */
+  --fs-body:    1.15rem;
+  --fs-small:   0.85rem;    /* mono metadata */
+  --fs-micro:   0.72rem;    /* kind labels, eyebrows */
+  --fs-h1:      clamp(2rem, 1.6rem + 1.6vw, 2.6rem);
+  --fs-h2:      1.6rem;
+  --fs-h3:      1.3rem;
+  --fs-year:    clamp(2.2rem, 1.8rem + 2vw, 3.2rem);  /* hanging year numerals */
+
+  --lh-prose:   1.7;        /* loose — reading */
+  --lh-index:   1.35;       /* tight — the dense list */
+
+  /* --- Measure & rhythm --- */
+  --measure-prose: 36rem;   /* single reading column */
+  --measure-index: 44rem;   /* list/index column */
+  --gutter:        1.5rem;
+  --top-margin:    9vh;
+
+  /* --- Spacing scale (0.25rem step) --- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-20: 5rem;
+
+  /* --- Misc --- */
+  --tracking-mono: 0.06em;
+  --transition:    120ms ease;
+}

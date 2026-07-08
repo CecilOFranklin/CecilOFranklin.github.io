@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="site-footer__links">
+    <span>{{ site.title }}</span>
+    {%- if site.github_username %}
+    <a href="https://github.com/{{ site.github_username }}" rel="me">GitHub</a>
+    {%- endif %}
+    {%- if site.email %}
+    <a href="mailto:{{ site.email }}">Email</a>
+    {%- endif %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </div>
+  <div class="site-footer__colophon">
+    &copy; {{ 'now' | date: "%Y" }} {{ site.author }}. Set in Newsreader &amp; IBM Plex Mono. Built with Jekyll.
+  </div>
+</footer>

@@ -1,0 +1,49 @@
+{%- comment -%}
+  Shared index row. Params:
+    entry     — the document (post | project | reading)
+    type      — "post" | "project" | "reading"
+    show_year — truthy to append the year to the date
+  Renders: [kind] · Title (link) · dot-leader · date, + optional dek/note line.
+{%- endcomment -%}
+{%- assign type = include.type | default: "post" -%}
+{%- assign e = include.entry -%}
+
+{%- comment -%} --- date. On the mixed home stream (plain_date) show e.date so the
+     displayed date matches the sort key; elsewhere show the type's natural date. --- {%- endcomment -%}
+{%- assign d = e.date -%}
+{%- unless include.plain_date -%}
+  {%- if type == "reading" -%}{%- assign d = e.date_read | default: e.date -%}{%- endif -%}
+  {%- if type == "project" -%}{%- assign d = e.updated | default: e.date -%}{%- endif -%}
+{%- endunless -%}
+{%- assign d_day = d | date: "%d" | plus: 0 -%}
+
+{%- comment -%} --- kind label --- {%- endcomment -%}
+{%- if type == "project" -%}{%- assign kindlabel = e.status | default: "project" -%}
+{%- else -%}{%- assign kindlabel = e.kind -%}{%- endif -%}
+
+{%- comment -%} --- link target + external? --- {%- endcomment -%}
+{%- assign is_external = false -%}
+{%- assign href = e.url -%}
+{%- if type == "post" and e.kind == "link" and e.external_url -%}
+  {%- assign href = e.external_url -%}{%- assign is_external = true -%}
+{%- elsif type == "reading" and e.link -%}
+  {%- assign href = e.link -%}{%- assign is_external = true -%}
+{%- endif -%}
+{%- unless is_external -%}{%- assign href = href | relative_url -%}{%- endunless -%}
+
+<div class="idx-row" data-tags="{{ e.tags | join: ' ' | downcase }}">
+  <span class="idx-kind">{{ kindlabel }}</span>
+  <a class="idx-title" href="{{ href }}"{% if is_external %} rel="noopener"{% endif %}>{%- if type == "reading" -%}
+      {{ e.title }}{% if e.author %} <span class="idx-author">— {{ e.author }}</span>{% endif %}
+    {%- else -%}
+      {{ e.title }}
+    {%- endif -%}{% if is_external %} <span class="out" aria-hidden="true">↗</span>{% endif %}</a>
+  <span class="idx-leader" aria-hidden="true"></span>
+  {%- if type == "reading" and e.rating %}<span class="idx-mark" title="{{ e.rating }}/5">{% for i in (1..e.rating) %}●{% endfor %}</span> {% endif -%}
+  <time class="idx-date" datetime="{{ d | date_to_xmlschema }}">{{ d | date: "%b" }}&nbsp;{{ d_day }}{% if include.show_year %},&nbsp;{{ d | date: "%Y" }}{% endif %}</time>
+</div>
+{%- assign line = false -%}
+{%- if type == "post" and e.kind == "essay" and e.deck -%}{%- assign line = e.deck -%}{%- endif -%}
+{%- if type == "project" and e.summary -%}{%- assign line = e.summary -%}{%- endif -%}
+{%- if type == "reading" and e.note -%}{%- assign line = e.note -%}{%- endif -%}
+{%- if line -%}<p class="idx-dek">{{ line }}</p>{%- endif -%}

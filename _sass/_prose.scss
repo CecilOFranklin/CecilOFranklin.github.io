@@ -1,0 +1,231 @@
+/* ============================================================
+   PROSE — post/project/reading article bodies + post chrome.
+   Reading measure ~36rem, generous leading, no chrome.
+   ============================================================ */
+
+/* --- Post header --- */
+.post-back {
+  display: inline-block;
+  margin-bottom: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-muted);
+}
+.post-back:hover { color: var(--accent); }
+
+.post-header {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+.post-header__kind {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.post-header__title {
+  margin: 0;
+  font-size: clamp(2rem, 1.6rem + 1.8vw, 2.6rem);
+  font-weight: 560;
+  line-height: 1.15;
+}
+.post-header__deck {
+  margin: var(--space-3) 0 0;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+.post-header__meta {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-muted);
+}
+.post-header__meta a { color: var(--ink-muted); }
+.post-header__meta a:hover { color: var(--accent); }
+
+/* --- Project link chips (mono) --- */
+.post-links {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.post-links a { color: var(--accent-dim); }
+.post-links a:hover { color: var(--accent); }
+
+/* --- The article body --- */
+.prose {
+  font-size: var(--fs-body);
+  line-height: var(--lh-prose);
+}
+.prose > * + * { margin-top: var(--space-6); }
+
+.prose p { margin: 0; }
+
+/* Optional per-post "book mode": indented paragraphs, no gaps */
+.prose--book > p + p {
+  margin-top: 0;
+  text-indent: 1.4em;
+}
+
+.prose h2 {
+  margin: var(--space-12) 0 0;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+.prose h3 {
+  margin: var(--space-8) 0 0;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+}
+.prose h2 + p, .prose h3 + p { margin-top: var(--space-3); }
+
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-dim);
+  text-underline-offset: 0.18em;
+}
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.prose ul, .prose ol { margin: var(--space-4) 0; padding-left: 1.4em; }
+.prose li + li { margin-top: var(--space-2); }
+.prose li::marker { color: var(--ink-faint); }
+
+.prose blockquote {
+  margin: var(--space-8) 0;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--rule-strong);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.prose img { margin: var(--space-8) 0; }
+
+.prose figure { margin: var(--space-8) 0; }
+.prose figcaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* --- Inline code + code blocks --- */
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+.prose pre {
+  margin: var(--space-6) 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: 3px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* --- Tables --- */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-6) 0;
+  font-size: 0.95rem;
+}
+.prose th, .prose td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+.prose th {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-muted);
+}
+
+/* --- Math (KaTeX) --- */
+.katex { color: var(--ink); font-size: 1.05em; }
+.katex-display {
+  margin: var(--space-8) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--space-2) 0;
+}
+
+/* --- Footnotes (kramdown) --- */
+.footnotes {
+  margin-top: var(--space-12);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+.footnotes ol { padding-left: 1.2em; }
+a.footnote, a.reversefootnote {
+  font-family: var(--font-mono);
+  color: var(--accent-dim);
+  text-decoration: none;
+}
+a.footnote:hover, a.reversefootnote:hover { color: var(--accent); }
+
+/* --- Post footer: prev / next / tags --- */
+.post-footer {
+  margin-top: var(--space-20);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+.post-tags {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-muted);
+}
+.post-tags a { color: var(--ink-muted); }
+.post-tags a:hover { color: var(--accent); }
+
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.post-nav a {
+  max-width: 48%;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+.post-nav a:hover { color: var(--accent); }
+.post-nav .pn-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.post-nav .pn-next { text-align: right; margin-left: auto; }
