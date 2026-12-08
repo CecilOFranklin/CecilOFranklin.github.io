@@ -1,0 +1,18 @@
+// Same Worker as wrangler.jsonc, but with the page built into the Worker
+// (no static-asset upload). This is how the live site is deployed:
+//   npx wrangler deploy -c wrangler.inline.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "secret-santa",
+  "main": "src/entry-inline.js",
+  "compatibility_date": "2026-12-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "secret-santa",
+      "database_id": "fa90282e-46ee-4dd4-a657-14870fb23196",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

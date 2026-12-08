@@ -47,4 +47,9 @@ npm run migrate:remote   # wrangler d1 migrations apply DB --remote
 npm run deploy           # wrangler deploy
 ```
 
+**Live deployment:** the site at https://secret-santa.cecilofranklin.workers.dev was deployed with
+`npx wrangler deploy -c wrangler.inline.jsonc`, which builds the page into the Worker
+(`src/entry-inline.js`) instead of uploading it as a static asset. The API token used for deploys
+couldn't upload assets. Both configs serve the same page and API.
+
 This folder is excluded from the GitHub Pages (Jekyll) build in `_config.yml`; it is served by Cloudflare only.
