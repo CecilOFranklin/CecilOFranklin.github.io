@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Secret Santa</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+  :root {
+    --bg: #f6f1ea; --card: #fffdf9; --ink: #1f2a24; --muted: #5d6b63;
+    --red: #b3261e; --red-dark: #8c1d17; --green: #1f6b45; --line: #e3dbcf;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center; padding: 32px 16px 64px;
+  }
+  main { width: 100%; max-width: 560px; }
+  header { text-align: center; margin-bottom: 24px; }
+  header .logo { font-size: 44px; line-height: 1; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; margin: 8px 0 4px; color: var(--red); letter-spacing: .01em; }
+  header p { margin: 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  h2 { font-size: 19px; margin: 0 0 6px; }
+  .hint { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  textarea, input[type=text] {
+    width: 100%; font: inherit; color: inherit; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  }
+  textarea:focus, input:focus, button:focus-visible { outline: 3px solid rgba(179,38,30,.25); outline-offset: 1px; border-color: var(--red); }
+  textarea { min-height: 180px; resize: vertical; }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer; border-radius: 10px; padding: 11px 18px;
+    border: 1px solid var(--red); background: var(--red); color: #fff;
+  }
+  button:hover { background: var(--red-dark); border-color: var(--red-dark); }
+  button:disabled { opacity: .6; cursor: default; }
+  button.secondary { background: transparent; color: var(--red); }
+  button.secondary:hover { background: rgba(179,38,30,.06); }
+  button.small { padding: 6px 12px; font-size: 14px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .msg { font-size: 15px; margin: 0; }
+  .msg.error { color: var(--red); }
+  .msg.ok { color: var(--green); }
+  .links { list-style: none; padding: 0; margin: 0; }
+  .links li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .links li:first-child { border-top: 0; }
+  .links .name { font-weight: 600; min-width: 90px; }
+  .links input { flex: 1; font-size: 13px; padding: 8px 10px; color: var(--muted); min-width: 0; }
+  .match { text-align: center; padding: 28px 24px; }
+  .match .label { color: var(--muted); margin: 0; }
+  .match .who { font-family: Georgia, "Times New Roman", serif; font-size: 40px; color: var(--green); margin: 4px 0 0; word-break: break-word; }
+  .wish { white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 14px; margin: 0; }
+  .wish.empty { color: var(--muted); font-style: italic; }
+  .counter { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">🎁</div>
+    <h1>Secret Santa</h1>
+    <p id="tagline">Draw names, share links, keep it secret.</p>
+  </header>
+
+  <!-- Organizer: enter names and run the draw -->
+  <section id="setup" class="hidden">
+    <div class="card">
+      <h2>Who's taking part?</h2>
+      <p class="hint">Enter one name per line, including yourself if you're joining in. Nobody will draw their own name.</p>
+      <label for="names">Names</label>
+      <textarea id="names" placeholder="Alex&#10;Blake&#10;Casey&#10;Drew" autocomplete="off" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="drawBtn" type="button">Draw names</button>
+        <span id="count" class="counter"></span>
+      </div>
+      <p id="setupMsg" class="msg error" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Organizer: links to hand out -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <h2>Names drawn!</h2>
+      <p class="hint">Send each person their own link, privately. The link shows them who they're buying for and lets them add a wishlist. Don't open other people's links, or you'll spoil the surprise.</p>
+      <ul id="linkList" class="links"></ul>
+      <div class="row">
+        <button id="copyAllBtn" type="button" class="secondary small">Copy all as text</button>
+        <span id="copyMsg" class="msg ok" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button id="newDrawBtn" type="button" class="secondary small">Start a new draw</button>
+    </div>
+  </section>
+
+  <!-- Participant view -->
+  <section id="person" class="hidden">
+    <div class="card match">
+      <p class="label" id="hello"></p>
+      <p class="label">You're buying a gift for</p>
+      <p class="who" id="recipient"></p>
+    </div>
+    <div class="card">
+      <h2 id="theirWishTitle">Their wishlist</h2>
+      <p id="theirWish" class="wish"></p>
+      <div class="row"><button id="refreshBtn" type="button" class="secondary small">Refresh</button></div>
+    </div>
+    <div class="card">
+      <h2>Your wishlist</h2>
+      <p class="hint">Whoever drew your name will see this, so they know what to get you.</p>
+      <label for="myWish" class="hidden">Your wishlist</label>
+      <textarea id="myWish" maxlength="2000" placeholder="Ideas, sizes, links, things to avoid…"></textarea>
+      <div class="row">
+        <button id="saveBtn" type="button">Save wishlist</button>
+        <span id="saveMsg" class="msg" aria-live="polite"></span>
+        <span id="wishCount" class="counter"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="loading" class="card hidden"><p class="msg">Loading…</p></section>
+  <section id="bad" class="card hidden"><h2>Hmm.</h2><p id="badMsg" class="msg error"></p></section>
+
+  <footer>Keep your link to yourself. Anyone with it can see your match.</footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const STORE = 'secret-santa:last-draw';
+  const show = (id) => {
+    for (const s of ['setup', 'results', 'person', 'loading', 'bad']) $(s).classList.toggle('hidden', s !== id);
+  };
+
+  async function api(path, opts = {}) {
+    const res = await fetch(path, { ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
+    let data = {};
+    try { data = await res.json(); } catch {}
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+    return data;
+  }
+
+  const linkFor = (token) => `${location.origin}${location.pathname}#t=${encodeURIComponent(token)}`;
+  const token = new URLSearchParams(location.hash.slice(1)).get('t');
+
+  // ---------- Organizer ----------
+  function parseNames() {
+    return $('names').value.split('\n').map((s) => s.trim()).filter(Boolean);
+  }
+  function updateCount() {
+    const n = parseNames().length;
+    $('count').textContent = n ? `${n} ${n === 1 ? 'person' : 'people'}` : '';
+  }
+  $('names').addEventListener('input', updateCount);
+
+  $('drawBtn').addEventListener('click', async () => {
+    const names = parseNames();
+    $('setupMsg').textContent = '';
+    if (names.length < 2) { $('setupMsg').textContent = 'Enter at least 2 names.'; return; }
+    $('drawBtn').disabled = true; $('drawBtn').textContent = 'Drawing…';
+    try {
+      const data = await api('/api/draw', { method: 'POST', body: JSON.stringify({ names }) });
+      localStorage.setItem(STORE, JSON.stringify(data));
+      renderResults(data);
+    } catch (e) {
+      $('setupMsg').textContent = e.message;
+    } finally {
+      $('drawBtn').disabled = false; $('drawBtn').textContent = 'Draw names';
+    }
+  });
+
+  function renderResults(data) {
+    const list = $('linkList');
+    list.replaceChildren();
+    for (const p of data.people) {
+      const li = document.createElement('li');
+      const name = document.createElement('span'); name.className = 'name'; name.textContent = p.name;
+      const input = document.createElement('input'); input.type = 'text'; input.readOnly = true; input.value = linkFor(p.token);
+      input.setAttribute('aria-label', `Link for ${p.name}`);
+      input.addEventListener('focus', () => input.select());
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'secondary small'; btn.textContent = 'Copy';
+      btn.addEventListener('click', () => copy(input.value, btn));
+      li.append(name, input, btn);
+      list.append(li);
+    }
+    show('results');
+  }
+
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    if (btn) { const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = old), 1500); }
+  }
+
+  $('copyAllBtn').addEventListener('click', async () => {
+    const data = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (!data) return;
+    await copy(data.people.map((p) => `${p.name}: ${linkFor(p.token)}`).join('\n'));
+    $('copyMsg').textContent = 'Copied.';
+    setTimeout(() => ($('copyMsg').textContent = ''), 2000);
+  });
+
+  $('newDrawBtn').addEventListener('click', () => {
+    if (!confirm('Start a new draw? The links above will still work, but this page will stop showing them.')) return;
+    localStorage.removeItem(STORE);
+    $('names').value = ''; updateCount();
+    show('setup');
+  });
+
+  // ---------- Participant ----------
+  function setWish(el, text, emptyText) {
+    el.textContent = text || emptyText;
+    el.classList.toggle('empty', !text);
+  }
+  function updateWishCount() {
+    const n = $('myWish').value.length;
+    $('wishCount').textContent = n > 1500 ? `${n}/2000` : '';
+  }
+  $('myWish').addEventListener('input', () => { $('saveMsg').textContent = ''; updateWishCount(); });
+
+  const auth = () => ({ authorization: `Bearer ${token}` });
+
+  async function loadMe(first) {
+    if (first) show('loading');
+    try {
+      const me = await api('/api/me', { headers: auth() });
+      $('hello').textContent = `Hi ${me.name}!`;
+      $('recipient').textContent = me.recipient;
+      $('theirWishTitle').textContent = `${me.recipient}'s wishlist`;
+      setWish($('theirWish'), me.recipientWishlist, `${me.recipient} hasn't added a wishlist yet. Check back later.`);
+      if (first) { $('myWish').value = me.wishlist; updateWishCount(); }
+      show('person');
+    } catch (e) {
+      $('badMsg').textContent = e.message;
+      show('bad');
+    }
+  }
+
+  $('refreshBtn').addEventListener('click', () => loadMe(false));
+
+  $('saveBtn').addEventListener('click', async () => {
+    $('saveBtn').disabled = true; $('saveMsg').className = 'msg'; $('saveMsg').textContent = 'Saving…';
+    try {
+      const r = await api('/api/me/wishlist', { method: 'PUT', headers: auth(), body: JSON.stringify({ wishlist: $('myWish').value }) });
+      $('myWish').value = r.wishlist;
+      $('saveMsg').className = 'msg ok'; $('saveMsg').textContent = 'Saved.';
+    } catch (e) {
+      $('saveMsg').className = 'msg error'; $('saveMsg').textContent = e.message;
+    } finally {
+      $('saveBtn').disabled = false;
+    }
+  });
+
+  // ---------- Start ----------
+  if (token) {
+    loadMe(true);
+  } else {
+    const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (saved?.people) renderResults(saved); else show('setup');
+  }
+  window.addEventListener('hashchange', () => location.reload());
+})();
+</script>
+</body>
+</html>
