@@ -1,4 +1,5 @@
 import { drawAssignments, randomToken, cleanNames, MAX_WISHLIST } from './draw.js';
+import { isCohortPage } from './pages.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -95,6 +96,10 @@ export default {
         console.error(err);
         return fail(500, 'Something went wrong. Please try again.');
       }
+    }
+    // Cohort pages are the same page as /.
+    if (env.ASSETS && isCohortPage(url.pathname)) {
+      return env.ASSETS.fetch(new Request(new URL('/', url), request));
     }
     // Everything else is a static file from ./public.
     return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
