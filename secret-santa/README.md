@@ -11,6 +11,11 @@ A small Secret Santa site, run as one Cloudflare Worker with static assets and a
 4. Each person opens their link to see who they're buying for, read that person's wishlist,
    and write their own wishlist (which only the person who drew them sees).
 
+**Other groups:** extra pages such as `/cohort-2` serve the same page with that group's names
+filled in, and keep their own saved draw in the organizer's browser, so the page at `/` still shows
+its own links. To add one, add its path to `src/pages.js`, to `COHORTS` in `public/index.html`
+(with its names), and to `run_worker_first` in `wrangler.jsonc`.
+
 Links look like `https://<site>/#t=<token>`. The token is 128 random bits and sits in the URL
 fragment, so it isn't sent in page requests or Referer headers; the page sends it to the API
 in an `Authorization` header.

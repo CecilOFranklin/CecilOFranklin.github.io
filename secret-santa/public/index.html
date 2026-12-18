@@ -134,7 +134,14 @@
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const STORE = 'secret-santa:last-draw';
+  // Extra pages for other groups. Each keeps its own saved draw in this browser,
+  // so the original page at / still shows its own links. Keep in step with src/pages.js.
+  const COHORTS = {
+    '/cohort-2': { names: ['Aurelia', 'Jaiden', 'Sydney', 'Seth'] },
+  };
+  const page = location.pathname.replace(/\/+$/, '');
+  const cohort = COHORTS[page];
+  const STORE = cohort ? `secret-santa:last-draw:${page}` : 'secret-santa:last-draw';
   const show = (id) => {
     for (const s of ['setup', 'results', 'person', 'loading', 'bad']) $(s).classList.toggle('hidden', s !== id);
   };
@@ -210,7 +217,7 @@
   $('newDrawBtn').addEventListener('click', () => {
     if (!confirm('Start a new draw? The links above will still work, but this page will stop showing them.')) return;
     localStorage.removeItem(STORE);
-    $('names').value = ''; updateCount();
+    $('names').value = cohort ? cohort.names.join('\n') : ''; updateCount();
     show('setup');
   });
 
@@ -263,6 +270,7 @@
     loadMe(true);
   } else {
     const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (cohort && !$('names').value) { $('names').value = cohort.names.join('\n'); updateCount(); }
     if (saved?.people) renderResults(saved); else show('setup');
   }
   window.addEventListener('hashchange', () => location.reload());
